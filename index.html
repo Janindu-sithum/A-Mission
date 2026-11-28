@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087cf0">
+<title>MISSION A+ | Buddhism Seminar</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --blue:#087cf0;
+    --dark:#092b50;
+    --light:#eef7ff;
+    --text:#183653;
+    --muted:#71869d;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Inter','Noto Sans Sinhala',sans-serif;
+    background:#f5f9ff;
+    color:var(--text);
+    line-height:1.7;
+}
+
+html { scroll-behavior:smooth; }
+
+.container {
+    width:min(1100px,92%);
+    margin:auto;
+}
+
+/* NAVBAR */
+
+nav {
+    background:white;
+    padding:17px 0;
+    border-bottom:1px solid #e9f0f7;
+}
+
+.nav-inner {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:900;
+    color:var(--blue);
+    letter-spacing:-1px;
+}
+
+.logo span { color:var(--dark); }
+
+.nav-tag {
+    background:#eaf4ff;
+    color:var(--blue);
+    padding:7px 13px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+}
+
+/* HERO */
+
+.hero {
+    padding:85px 0 65px;
+    background:linear-gradient(135deg,#e8f4ff,#ffffff 60%,#e6f3ff);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:#b7dcff;
+    filter:blur(90px);
+    top:-150px;
+    left:-100px;
+}
+
+.hero-content {
+    position:relative;
+    z-index:1;
+}
+
+.eyebrow {
+    display:inline-block;
+    background:white;
+    color:var(--blue);
+    border:1px solid #d8eaff;
+    border-radius:30px;
+    padding:8px 17px;
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:24px;
+}
+
+.hero h1 {
+    font-size:clamp(35px,7vw,66px);
+    line-height:1.15;
+    font-weight:900;
+    color:var(--dark);
+    letter-spacing:-2px;
+}
+
+.hero h1 span { color:var(--blue); }
+
+.hero p {
+    max-width:650px;
+    margin:22px auto;
+    color:#607991;
+    font-size:15px;
+}
+
+.hero-buttons {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 23px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:800;
+    transition:.25s;
+}
+
+.btn:hover {
+    transform:translateY(-3px);
+}
+
+.btn-primary {
+    background:var(--blue);
+    color:white;
+    box-shadow:0 9px 25px #087cf033;
+}
+
+.btn-secondary {
+    background:white;
+    color:var(--dark);
+    border:1px solid #dce8f4;
+}
+
+/* DOWNLOAD SECTION */
+
+section { padding:65px 0; }
+
+.download-card {
+    background:white;
+    border:1px solid #e3edf7;
+    border-radius:22px;
+    padding:35px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    box-shadow:0 12px 40px #163e6410;
+}
+
+.download-left {
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.pdf-icon {
+    width:70px;
+    height:70px;
+    background:#fff0f0;
+    color:#e54848;
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    border-radius:18px;
+    flex-shrink:0;
+}
+
+.download-card h2 {
+    font-size:21px;
+    color:var(--dark);
+}
+
+.download-card p {
+    font-size:13px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+/* TITLES */
+
+.section-heading {
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.section-heading h2 {
+    font-size:30px;
+    color:var(--dark);
+    font-weight:900;
+}
+
+.section-heading p {
+    color:var(--muted);
+    font-size:14px;
+    margin-top:8px;
+}
+
+/* DETAILS */
+
+.details-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.detail-card {
+    background:white;
+    padding:25px;
+    border:1px solid #e6eef6;
+    border-radius:17px;
+    transition:.25s;
+}
+
+.detail-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px #163e6410;
+}
+
+.detail-icon {
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    color:var(--blue);
+    background:#eaf4ff;
+    font-size:19px;
+    margin-bottom:17px;
+}
+
+.detail-card h3 {
+    font-size:16px;
+    color:var(--dark);
+    margin-bottom:7px;
+}
+
+.detail-card p {
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* VIDEO */
+
+.video-section {
+    background:#eaf4ff;
+}
+
+.video-wrapper {
+    max-width:850px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:20px;
+    background:#061a30;
+    box-shadow:0 20px 45px #153d6520;
+}
+
+.video-wrapper iframe {
+    width:100%;
+    aspect-ratio:16/9;
+    border:0;
+    display:block;
+}
+
+/* WHATSAPP */
+
+.whatsapp-card {
+    background:#082e55;
+    color:white;
+    padding:45px 25px;
+    border-radius:23px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.whatsapp-card h2 {
+    font-size:28px;
+    font-weight:900;
+}
+
+.whatsapp-card p {
+    max-width:550px;
+    margin:12px auto 25px;
+    color:#c4d8eb;
+    font-size:14px;
+}
+
+.whatsapp-btn {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#20c875;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:800;
+    font-size:14px;
+    transition:.25s;
+}
+
+.whatsapp-btn:hover {
+    background:#16ac62;
+    transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    background:white;
+    padding:30px 0;
+    text-align:center;
+    border-top:1px solid #e6eef6;
+}
+
+footer h3 {
+    color:var(--blue);
+    font-weight:900;
+    font-size:21px;
+}
+
+footer p {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:7px;
+}
+
+footer .copyright {
+    margin-top:17px;
+    font-size:11px;
+}
+
+/* ANIMATION */
+
+.fade-up {
+    animation:fadeUp .8s ease both;
+}
+
+@keyframes fadeUp {
+    from {opacity:0;transform:translateY(20px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+    .hero { padding:65px 0 50px; }
+    .hero h1 { letter-spacing:-1px; }
+    .download-card {
+        flex-direction:column;
+        align-items:flex-start;
+        padding:25px;
+    }
+    .download-card .btn { width:100%; }
+    .details-grid { grid-template-columns:1fr; }
+    .section-heading h2 { font-size:25px; }
+    .whatsapp-card h2 { font-size:23px; }
+    section { padding:45px 0; }
+}
+
+@media(max-width:420px) {
+    .logo { font-size:19px; }
+    .nav-tag { font-size:10px; }
+    .hero-buttons .btn { width:100%; }
+    .download-left { align-items:flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="container nav-inner">
+    <div class="logo">POLO<span>BEAR.</span></div>
+    <div class="nav-tag">MISSION A+ 2026</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+<div class="container hero-content fade-up">
+
+    <div class="eyebrow">
+        <i class="fa-solid fa-graduation-cap"></i>
+        POLOBEAR INSTITUTE PRESENTS
+    </div>
+
+    <h1>
+        MISSION A+<br>
+        <span>BUDDHISM SEMINAR</span>
+    </h1>
+
+    <p>
+        2026 අ.පො.ස. සාමාන්‍ය පෙළ විභාගයට මුහුණ දෙන
+        සිසුන් වෙනුවෙන් සංවිධානය කළ විශේෂ බුද්ධ ධර්ම
+        සම්මන්ත්‍රණය.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#download" class="btn btn-primary">
+            <i class="fa-solid fa-file-pdf"></i>
+            ප්‍රශ්න පත්‍රය ලබාගන්න
+        </a>
+
+        <a href="#video" class="btn btn-secondary">
+            <i class="fa-brands fa-youtube"></i>
+            Seminar Video
+        </a>
+    </div>
+
+</div>
+</header>
+
+<!-- PAPER DOWNLOAD -->
+
+<section id="download">
+<div class="container">
+
+    <div class="download-card fade-up">
+
+        <div class="download-left">
+            <div class="pdf-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+
+            <div>
+                <h2>Seminar Question Paper</h2>
+                <p>
+                    MISSION A+ බුද්ධ ධර්ම ප්‍රශ්න පත්‍රය
+                    මෙතැනින් ලබාගන්න.
+                </p>
+            </div>
+        </div>
+
+        <a class="btn btn-primary"
+           href="https://drive.google.com/uc?export=download&id=1Ftev82SXvj0rbjXkAvk3tU4J8vlcXKEM"
+           target="_blank"
+           rel="noopener">
+            <i class="fa-solid fa-download"></i>
+            DOWNLOAD PAPER
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- SEMINAR DETAILS -->
+
+<section>
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Seminar Details</h2>
+        <p>සම්මන්ත්‍රණය පිළිබඳ තොරතුරු</p>
+    </div>
+
+    <div class="details-grid">
+
+        <div class="detail-card">
+            <div class="detail-icon">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h3>Resource Person</h3>
+            <p>Manoj Madhushanka Sir</p>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3>Subject</h3>
+            <p>බුද්ධ ධර්මය | Buddhism</p>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <h3>Target Students</h3>
+            <p>2026 O/L Students</p>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-icon">
+                <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3>Platform</h3>
+            <p>Online – YouTube</p>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-icon">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+            <h3>Participation</h3>
+            <p>Free Online Seminar</p>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3>Our Mission</h3>
+            <p>Helping Students Achieve A+</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- VIDEO -->
+
+<section class="video-section" id="video">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Watch The Seminar</h2>
+        <p>සම්මන්ත්‍රණයේ වීඩියෝව මෙතැනින් නරඹන්න.</p>
+    </div>
+
+    <div class="video-wrapper">
+        <iframe
+            src="https://www.youtube.com/embed/1MEyMaOmgCk"
+            title="MISSION A+ Buddhism Seminar"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div style="text-align:center;margin-top:22px;">
+        <a href="https://www.youtube.com/watch?v=1MEyMaOmgCk"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-primary">
+            <i class="fa-brands fa-youtube"></i>
+            Watch on YouTube
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- WHATSAPP GROUP -->
+
+<section>
+<div class="container">
+
+    <div class="whatsapp-card">
+
+        <h2>Join Our WhatsApp Community</h2>
+
+        <p>
+            PoloBear අධ්‍යාපනික කටයුතු, අලුත් දැනුම්දීම්,
+            ප්‍රශ්න පත්‍ර සහ ඉදිරි වැඩසටහන් පිළිබඳ තොරතුරු
+            ලබාගැනීමට අපගේ WhatsApp සමූහයට එකතු වන්න.
+        </p>
+
+        <a href="https://chat.whatsapp.com/Jt76NvfXDmnGmLX5gs6Hwe"
+           target="_blank"
+           rel="noopener"
+           class="whatsapp-btn">
+
+            <i class="fa-brands fa-whatsapp"></i>
+            JOIN WHATSAPP GROUP
+
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+    <h3>POLOBEAR</h3>
+
+    <p>
+        Learn Today. Achieve Tomorrow.
+    </p>
+
+    <p class="copyright">
+        © 2026 PoloBear Institute. All Rights Reserved.
+        <br>
+        MISSION A+ – BUDDHISM SEMINAR
+    </p>
+
+</div>
+</footer>
+
+</body>
+</html>
